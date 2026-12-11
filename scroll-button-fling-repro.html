@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>::scroll-button click during a fling is undone by the fling's snap</title>
+<style>
+  /* No script on this page. A mandatory-snap scroller with ::scroll-button
+     controls and smooth scroll-behavior. Fling it, then press a button while it
+     is still coasting: the button's scroll runs and settles, then the track is
+     pulled to the slide the fling was going to snap to. */
+  body { margin: 0; font: 16px system-ui; }
+  .wrap { position: relative; width: 600px; margin: 0; }
+  .carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .carousel > div {
+    flex: 0 0 600px;
+    height: 300px;
+    scroll-snap-align: start;
+    display: grid;
+    place-items: center;
+    font-size: 64px;
+    background: hsl(calc(sibling-index() * 36) 70% 80%);
+  }
+  .carousel::scroll-button(*) {
+    position: absolute;
+    top: 130px;
+    width: 40px;
+    height: 40px;
+    z-index: 1;
+  }
+  .carousel::scroll-button(left) { content: "◀" / "Previous"; left: 0; }
+  .carousel::scroll-button(right) { content: "▶" / "Next"; left: 560px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="carousel" data-native-track>
+      <div>0</div><div>1</div><div>2</div><div>3</div><div>4</div>
+      <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div>
+    </div>
+  </div>
+</body>
+</html>
